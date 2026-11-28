@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Aurora 6.0 Ultra</title>
+
+<style>
+:root{
+  --bg:#101827;
+  --panel:#1a2940;
+  --panel2:#223650;
+  --cyan:#78ddfa;
+  --purple:#aa9bff;
+  --text:#f2f7ff;
+  --muted:#a9bad0;
+  --border:#344965;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{
+  width:100%;
+  max-width:none;
+  height:100dvh;
+  min-height:100%;
+  margin:0;
+  padding:12px;
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:14px;
+}
+.sidebar,.main{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.sidebar{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+}
+.logo{
+  color:var(--cyan);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+.nav{
+  display:block;
+  width:100%;
+  text-align:left;
+  color:var(--text);
+  background:transparent;
+  border:0;
+  padding:13px;
+  border-radius:11px;
+  margin:5px 0;
+}
+.nav:hover,.nav.active{background:var(--panel2)}
+.sidebar-bottom{
+  margin-top:auto;
+  border-top:1px solid var(--border);
+  padding-top:15px;
+  color:var(--muted);
+  font-size:12px;
+}
+.main{
+  padding:18px;
+  min-width:0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.topbar h1{font-size:21px;margin:0}
+.status{
+  color:#86e7c1;
+  font-size:12px;
+}
+.status.error{color:#ff9b9b}
+.hero{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 10px 8px;
+}
+.robot{
+  position:relative;
+  width:110px;
+  height:110px;
+  border-radius:43%;
+  border:5px solid #c4f5ff;
+  background:linear-gradient(145deg,#a7edff,#5abbdc);
+  box-shadow:0 0 35px #55d9ff66;
+  animation:float 3s ease-in-out infinite;
+}
+.hat{
+  position:absolute;
+  width:82px;
+  height:29px;
+  left:9px;
+  top:-20px;
+  border-radius:35px 35px 8px 8px;
+  background:repeating-linear-gradient(
+    45deg,#e99aaf 0 12px,
+    #f4d27c 12px 24px,
+    #899ee9 24px 36px
+  );
+}
+.hat:after{
+  content:"";
+  position:absolute;
+  width:16px;height:16px;
+  background:#f4d27c;
+  border-radius:50%;
+  top:-11px;left:33px;
+}
+.eyes{
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  padding-top:34px;
+}
+.eye{
+  width:15px;height:20px;
+  background:#172a42;
+  border-radius:50%;
+  animation:blink 5s infinite;
+}
+.mouth{
+  width:24px;height:11px;
+  border-bottom:4px solid #172a42;
+  border-radius:50%;
+  margin:10px auto;
+}
+.robot.thinking{
+  animation:think .7s ease-in-out infinite alternate;
+}
+.robot.speaking .mouth{
+  animation:talk .3s infinite alternate;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes blink{
+  0%,46%,50%,100%{transform:scaleY(1)}
+  48%{transform:scaleY(.1)}
+}
+@keyframes think{
+  from{transform:rotate(-4deg) translateY(-2px)}
+  to{transform:rotate(4deg) translateY(-7px)}
+}
+@keyframes talk{
+  from{height:5px}
+  to{height:16px}
+}
+.robot-label{
+  color:var(--cyan);
+  font-weight:bold;
+  margin-top:10px;
+}
+.robot-sub{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+.chat{
+  flex:1;
+  min-height:180px;
+  max-height:none;
+  overflow-y:auto;
+  background:#111d30;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  margin-top:10px;
+}
+.message{
+  padding:12px 15px;
+  border-radius:15px;
+  margin:10px 0;
+  line-height:1.55;
+  max-width:85%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.aura{
+  background:#294866;
+  margin-right:auto;
+}
+.user{
+  background:#286b91;
+  margin-left:auto;
+}
+.chat-img{
+  display:block;
+  max-width:180px;
+  max-height:140px;
+  border-radius:10px;
+  margin-top:8px;
+}
+.composer{
+  margin-top:12px;
+}
+.input-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+textarea{
+  flex:1;
+  min-width:120px;
+  resize:vertical;
+  min-height:52px;
+  max-height:150px;
+  padding:14px;
+  color:white;
+  background:#111d30;
+  border:1px solid #526b89;
+  border-radius:13px;
+}
+button.primary{
+  background:var(--cyan);
+  color:#102033;
+  border:0;
+  padding:13px 18px;
+  border-radius:12px;
+  font-weight:bold;
+}
+button.secondary{
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  padding:10px 13px;
+  border-radius:11px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tools{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:9px;
+}
+.tools button{font-size:12px}
+.settings{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:12px;
+  color:var(--muted);
+  font-size:13px;
+}
+select{
+  background:#111d30;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px;
+}
+.note{
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+  margin-top:10px;
+}
+#imagePreview{
+  max-width:120px;
+  max-height:100px;
+  display:none;
+  border-radius:10px;
+  margin-top:8px;
+}
+@media(max-width:700px){
+  .app{
+    grid-template-columns:1fr;
+    grid-template-rows:auto 1fr;
+    padding:8px;
+    height:100dvh;
+  }
+  .sidebar{padding:12px}
+  .sidebar .nav{
+    display:inline-block;
+    width:auto;
+    padding:9px;
+    font-size:12px;
+  }
+  .logo{margin-bottom:8px}
+  .sidebar-bottom{display:none}
+  .main{padding:12px}
+  .chat{min-height:140px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">✦ AURORA</div>
+
+  <button class="nav active" id="homeBtn">⌂ Inicio</button>
+  <button class="nav" id="newBtn">＋ Nueva conversación</button>
+  <button class="nav" id="memoryBtn">◈ Memoria</button>
+  <button class="nav" id="helpBtn">♡ Bienestar</button>
+  <button class="nav" id="settingsBtn">⚙ Ajustes</button>
+
+  <div class="sidebar-bottom">
+    AURORA 6.0 ULTRA<br>
+    Inteligencia artificial conversacional
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <h1>Tu espacio de conversación</h1>
+    <span class="status" id="connection">● Conectando con servidor...</span>
+  </div>
+
+  <section class="hero">
+    <div class="robot" id="robot">
+      <div class="hat"></div>
+      <div class="eyes">
+        <div class="eye"></div>
+        <div class="eye"></div>
+      </div>
+      <div class="mouth"></div>
+    </div>
+    <div class="robot-label">Aurora</div>
+    <div class="robot-sub" id="robotStatus">
+      Lista para conversar contigo 💙
+    </div>
+  </section>
+
+  <section class="chat" id="chat" aria-live="polite">
+    <div class="message aura">¡Hola! Soy Aurora. 🌌
+
+Estoy lista para conversar, acompañarte, resolver dudas y analizar ideas o imágenes contigo.
+
+¿De qué te gustaría hablar hoy?</div>
+  </section>
+
+  <div class="composer">
+    <div class="input-row">
+      <textarea id="input" rows="1"
+        placeholder="Escribe un mensaje para Aurora..."></textarea>
+      <button class="primary" id="sendBtn">Enviar ↑</button>
+    </div>
+
+    <img id="imagePreview" alt="Imagen seleccionada">
+
+    <div class="tools">
+      <button class="secondary" id="imageBtn">▧ Imagen</button>
+      <button class="secondary" id="voiceBtn">🎙 Micrófono</button>
+      <button class="secondary" id="readBtn">🔊 Leer última respuesta</button>
+      <button class="secondary" id="clearBtn">⌫ Limpiar chat</button>
+      <input type="file" id="imageInput"
+        accept="image/*" hidden>
+    </div>
+  </div>
+
+  <div class="settings">
+    <label>
+      Personalidad:
+      <select id="personality">
+        <option value="warm">Amable</option>
+        <option value="creative">Creativa</option>
+        <option value="formal">Profesional</option>
+        <option value="curious">Curiosa</option>
+      </select>
+    </label>
+
+    <label>
+      <input type="checkbox" id="memoryConsent">
+      Guardar memoria local voluntariamente
+    </label>
+  </div>
+
+  <p class="note">
+    Aurora es una IA y no sustituye la atención profesional.
+    No introduzcas información privada o sensible.
+  </p>
+
+</main>
+</div>
+
+<script>
+const API_BASE_URL = "https://aurora-backend-3q5t.onrender.com";
+
+const $ = id => document.getElementById(id);
+
+const chat = $("chat");
+const input = $("input");
+const robot = $("robot");
+const connLabel = $("connection");
+
+let history = [];
+let lastReply = "";
+let selectedImage = null;
+let busy = false;
+
+const memoryKey = "aurora_memory_v1";
+
+function setConnectionStatus(text, isError = false){
+  connLabel.textContent = text;
+  connLabel.classList.toggle("error", isError);
+}
+
+function addMessage(text, type, imageSrc = null){
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+
+  if(imageSrc){
+    const img = document.createElement("img");
+    img.src = imageSrc;
+    img.alt = "Imagen enviada";
+    img.className = "chat-img";
+    div.appendChild(img);
+  }
+
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function setThinking(value){
+  robot.classList.toggle("thinking", value);
+  $("robotStatus").textContent =
+    value ? "Aurora está pensando... 🧠" :
+    "Lista para conversar contigo 💙";
+}
+
+function getMemory(){
+  if(!$("memoryConsent").checked) return "";
+
+  try{
+    return localStorage.getItem(memoryKey) || "";
+  }catch{
+    return "";
+  }
+}
+
+function saveMemory(){
+  if(!$("memoryConsent").checked) return;
+
+  const text = prompt(
+    "Escribe una preferencia que Aurora pueda recordar. No guardes datos sensibles:"
+  );
+
+  if(!text || !text.trim()) return;
+
+  try{
+    localStorage.setItem(memoryKey, text.trim().slice(0,500));
+    alert("Preferencia guardada en este dispositivo.");
+  }catch{
+    alert("No se pudo guardar la memoria.");
+  }
+}
+
+async function sendMessage(){
+  if(busy) return;
+
+  const text = input.value.trim();
+
+  if(!text && !selectedImage) return;
+
+  if(text.length > 4000){
+    alert("El mensaje es demasiado largo.");
+    return;
+  }
+
+  const image = selectedImage;
+  const displayText = text || "¿Qué puedes observar en esta imagen?";
+
+  addMessage(displayText, "user", image);
+
+  input.value = "";
+  selectedImage = null;
+  $("imageInput").value = "";
+  $("imagePreview").style.display = "none";
+
+  const currentMessage = {
+    role:"user",
+    content:text || "Analiza la imagen adjunta."
+  };
+
+  history.push(currentMessage);
+
+  if(history.length > 12){
+    history = history.slice(-12);
+  }
+
+  busy = true;
+  $("sendBtn").disabled = true;
+  setThinking(true);
+  setConnectionStatus("● Consultando IA real...");
+
+  try{
+    const response = await fetch(`${API_BASE_URL}/api/chat`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        messages:history,
+        personality:$("personality").value,
+        memory:getMemory(),
+        image:image
+      })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if(!response.ok){
+      throw new Error(data.error || ("Error HTTP " + response.status));
+    }
+
+    if(typeof data.reply !== "string" || !data.reply.trim()){
+      throw new Error("Respuesta vacía o inválida del servidor.");
+    }
+
+    lastReply = data.reply;
+    addMessage(lastReply,"aura");
+
+    history.push({
+      role:"assistant",
+      content:lastReply
+    });
+
+    if(history.length > 12){
+      history = history.slice(-12);
+    }
+
+    setConnectionStatus("● IA real conectada");
+
+  }catch(error){
+    addMessage(
+      "No pude obtener respuesta del servidor (" + error.message + "). Verifica que tu servidor esté encendido y tenga GEMINI_API_KEY configurada.",
+      "aura"
+    );
+    setConnectionStatus("● Error de conexión", true);
+  }finally{
+    busy = false;
+    $("sendBtn").disabled = false;
+    setThinking(false);
+  }
+}
+
+$("sendBtn").addEventListener("click",sendMessage);
+
+input.addEventListener("keydown",event=>{
+  if(event.key === "Enter" && !event.shiftKey){
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+$("newBtn").onclick = ()=>{
+  history = [];
+  chat.innerHTML = "";
+  lastReply = "";
+  addMessage("¡Nueva conversación! ¿Qué exploraremos hoy? 💙","aura");
+};
+
+$("clearBtn").onclick = ()=>{
+  if(confirm("¿Quieres limpiar esta conversación?")){
+    history = [];
+    chat.innerHTML = "";
+    lastReply = "";
+    addMessage("Conversación limpia. Aquí estoy. 💙","aura");
+  }
+};
+
+$("memoryBtn").onclick = ()=>{
+  const memory = getMemory();
+
+  if(memory){
+    alert("Memoria guardada: " + memory);
+  }else{
+    alert("No hay memoria activa. Activa la casilla de memoria y guarda una preferencia.");
+  }
+};
+
+$("settingsBtn").onclick = ()=>{
+  alert("Puedes cambiar mi personalidad y controlar la memoria desde los controles de esta pantalla.");
+};
+
+$("helpBtn").onclick = ()=>{
+  alert(
+    "Estoy aquí para escucharte. Si estás atravesando una situación difícil, también puedes buscar apoyo de una persona de confianza o de un profesional."
+  );
+};
+
+$("homeBtn").onclick = ()=>{
+  $("input").focus();
+};
+
+$("memoryConsent").addEventListener("change",event=>{
+  if(event.target.checked){
+    saveMemory();
+  }else{
+    try{
+      localStorage.removeItem(memoryKey);
+    }catch{}
+    alert("La memoria local se desactivó y se borró.");
+  }
+});
+
+$("imageBtn").onclick = ()=>$("imageInput").click();
+
+$("imageInput").addEventListener("change",event=>{
+  const file = event.target.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/") || file.size > 4*1024*1024){
+    alert("Selecciona una imagen válida de hasta 4 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = ()=>{
+    selectedImage = reader.result;
+    $("imagePreview").src = selectedImage;
+    $("imagePreview").style.display = "block";
+  };
+
+  reader.readAsDataURL(file);
+});
+
+$("readBtn").onclick = ()=>{
+  if(!lastReply) return alert("Aurora todavía no tiene una respuesta.");
+
+  if(!("speechSynthesis" in window)){
+    return alert("Tu navegador no admite lectura de voz.");
+  }
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(lastReply);
+  utterance.lang = "es-MX";
+  utterance.rate = 1;
+  utterance.onstart = ()=>robot.classList.add("speaking");
+  utterance.onend = ()=>robot.classList.remove("speaking");
+
+  speechSynthesis.speak(utterance);
+};
+
+$("voiceBtn").onclick = ()=>{
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+    return alert("El reconocimiento de voz no está disponible en este navegador.");
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "es-MX";
+  recognition.interimResults = false;
+
+  recognition.onstart = ()=>{
+    $("robotStatus").textContent = "Te estoy escuchando... 🎙";
+  };
+
+  recognition.onresult = event=>{
+    input.value = event.results[0][0].transcript;
+    sendMessage();
+  };
+
+  recognition.onerror = ()=>{
+    $("robotStatus").textContent = "No pude escuchar. Inténtalo otra vez.";
+  };
+
+  recognition.onend = ()=>{
+    setThinking(false);
+  };
+
+  recognition.start();
+};
+
+async function checkConnection(){
+  try{
+    const response = await fetch(`${API_BASE_URL}/api/health`);
+    const data = await response.json();
+    if(!response.ok || !data.configured){
+      setConnectionStatus("● Servidor sin API Key", true);
+      return;
+    }
+    setConnectionStatus("● IA real disponible");
+  }catch{
+    setConnectionStatus("● Servidor no disponible", true);
+  }
+}
+
+checkConnection();
+</script>
+</body>
+</html>
