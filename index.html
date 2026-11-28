@@ -67,8 +67,13 @@ button{cursor:pointer}
   padding:13px;
   border-radius:11px;
   margin:5px 0;
+  transition:background .15s;
 }
 .nav:hover,.nav.active{background:var(--panel2)}
+.nav.active{
+  border-left:3px solid var(--cyan);
+  font-weight:600;
+}
 .sidebar-bottom{
   margin-top:auto;
   border-top:1px solid var(--border);
@@ -89,6 +94,8 @@ button{cursor:pointer}
   align-items:center;
   gap:10px;
   flex-wrap:wrap;
+  padding-bottom:8px;
+  border-bottom:1px solid #283b54;
 }
 .topbar h1{font-size:21px;margin:0}
 .status{
@@ -96,6 +103,18 @@ button{cursor:pointer}
   font-size:12px;
 }
 .status.error{color:#ff9b9b}
+
+/* Vistas / Secciones */
+.view{
+  display:none;
+  flex:1;
+  min-height:0;
+  flex-direction:column;
+}
+.view.active{
+  display:flex;
+}
+
 .hero{
   display:flex;
   flex-direction:column;
@@ -104,8 +123,8 @@ button{cursor:pointer}
 }
 .robot{
   position:relative;
-  width:110px;
-  height:110px;
+  width:100px;
+  height:100px;
   border-radius:43%;
   border:5px solid #c4f5ff;
   background:linear-gradient(145deg,#a7edff,#5abbdc);
@@ -114,10 +133,10 @@ button{cursor:pointer}
 }
 .hat{
   position:absolute;
-  width:82px;
-  height:29px;
-  left:9px;
-  top:-20px;
+  width:76px;
+  height:27px;
+  left:7px;
+  top:-19px;
   border-radius:35px 35px 8px 8px;
   background:repeating-linear-gradient(
     45deg,#e99aaf 0 12px,
@@ -128,28 +147,28 @@ button{cursor:pointer}
 .hat:after{
   content:"";
   position:absolute;
-  width:16px;height:16px;
+  width:15px;height:15px;
   background:#f4d27c;
   border-radius:50%;
-  top:-11px;left:33px;
+  top:-10px;left:30px;
 }
 .eyes{
   display:flex;
   justify-content:center;
-  gap:24px;
-  padding-top:34px;
+  gap:22px;
+  padding-top:30px;
 }
 .eye{
-  width:15px;height:20px;
+  width:14px;height:19px;
   background:#172a42;
   border-radius:50%;
   animation:blink 5s infinite;
 }
 .mouth{
-  width:24px;height:11px;
+  width:22px;height:10px;
   border-bottom:4px solid #172a42;
   border-radius:50%;
-  margin:10px auto;
+  margin:9px auto;
 }
 .robot.thinking{
   animation:think .7s ease-in-out infinite alternate;
@@ -171,22 +190,21 @@ button{cursor:pointer}
 }
 @keyframes talk{
   from{height:5px}
-  to{height:16px}
+  to{height:15px}
 }
 .robot-label{
   color:var(--cyan);
   font-weight:bold;
-  margin-top:10px;
+  margin-top:8px;
 }
 .robot-sub{
   color:var(--muted);
   font-size:12px;
-  margin-top:4px;
+  margin-top:2px;
 }
 .chat{
   flex:1;
   min-height:180px;
-  max-height:none;
   overflow-y:auto;
   background:#111d30;
   border:1px solid var(--border);
@@ -226,23 +244,26 @@ button{cursor:pointer}
   gap:8px;
   flex-wrap:wrap;
 }
-textarea{
-  flex:1;
-  min-width:120px;
-  resize:vertical;
-  min-height:52px;
-  max-height:150px;
-  padding:14px;
+textarea,input[type="text"]{
+  width:100%;
+  padding:13px;
   color:white;
   background:#111d30;
   border:1px solid #526b89;
   border-radius:13px;
 }
+.input-row textarea{
+  flex:1;
+  min-width:120px;
+  resize:vertical;
+  min-height:50px;
+  max-height:150px;
+}
 button.primary{
   background:var(--cyan);
   color:#102033;
   border:0;
-  padding:13px 18px;
+  padding:12px 18px;
   border-radius:12px;
   font-weight:bold;
 }
@@ -250,6 +271,13 @@ button.secondary{
   background:var(--panel2);
   color:white;
   border:1px solid var(--border);
+  padding:10px 13px;
+  border-radius:11px;
+}
+button.danger{
+  background:#4a2330;
+  color:#ffb3c1;
+  border:1px solid #7a364b;
   padding:10px 13px;
   border-radius:11px;
 }
@@ -261,20 +289,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
   margin-top:9px;
 }
 .tools button{font-size:12px}
-.settings{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:12px;
-  color:var(--muted);
-  font-size:13px;
-}
 select{
   background:#111d30;
   color:white;
   border:1px solid var(--border);
-  border-radius:8px;
-  padding:8px;
+  border-radius:10px;
+  padding:10px;
+  width:100%;
+  max-width:320px;
 }
 .note{
   font-size:11px;
@@ -289,6 +311,76 @@ select{
   border-radius:10px;
   margin-top:8px;
 }
+
+/* Tarjetas internas para Memoria, Bienestar y Ajustes */
+.panel-scroll{
+  flex:1;
+  overflow-y:auto;
+  padding-top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.card{
+  background:#111d30;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+}
+.card h2{
+  margin:0 0 8px 0;
+  font-size:17px;
+  color:var(--cyan);
+}
+.card p{
+  margin:0 0 12px 0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+.row-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  background:var(--panel2);
+  color:var(--cyan);
+  margin-bottom:10px;
+}
+.breath-circle{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  margin:14px auto;
+  background:radial-gradient(circle,#78ddfa55,#223650);
+  border:2px solid var(--cyan);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:var(--text);
+  transition:transform 4s ease-in-out;
+}
+.breath-circle.expand{
+  transform:scale(1.28);
+}
+.mood-grid{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.feedback-msg{
+  font-size:13px;
+  color:#86e7c1;
+  margin-top:8px;
+}
+
 @media(max-width:700px){
   .app{
     grid-template-columns:1fr;
@@ -302,6 +394,10 @@ select{
     width:auto;
     padding:9px;
     font-size:12px;
+    border-left:0;
+  }
+  .sidebar .nav.active{
+    border-bottom:2px solid var(--cyan);
   }
   .logo{margin-bottom:8px}
   .sidebar-bottom{display:none}
@@ -317,11 +413,11 @@ select{
 <aside class="sidebar">
   <div class="logo">✦ AURORA</div>
 
-  <button class="nav active" id="homeBtn">⌂ Inicio</button>
+  <button class="nav active" data-view="chatView" id="homeBtn">⌂ Inicio</button>
   <button class="nav" id="newBtn">＋ Nueva conversación</button>
-  <button class="nav" id="memoryBtn">◈ Memoria</button>
-  <button class="nav" id="helpBtn">♡ Bienestar</button>
-  <button class="nav" id="settingsBtn">⚙ Ajustes</button>
+  <button class="nav" data-view="memoryView" id="memoryBtn">◈ Memoria</button>
+  <button class="nav" data-view="wellnessView" id="helpBtn">♡ Bienestar</button>
+  <button class="nav" data-view="settingsView" id="settingsBtn">⚙ Ajustes</button>
 
   <div class="sidebar-bottom">
     AURORA 6.0 ULTRA<br>
@@ -332,73 +428,157 @@ select{
 <main class="main">
 
   <div class="topbar">
-    <h1>Tu espacio de conversación</h1>
+    <h1 id="pageTitle">Tu espacio de conversación</h1>
     <span class="status" id="connection">● Conectando con servidor...</span>
   </div>
 
-  <section class="hero">
-    <div class="robot" id="robot">
-      <div class="hat"></div>
-      <div class="eyes">
-        <div class="eye"></div>
-        <div class="eye"></div>
+  <!-- VISTA 1: CHAT PRINCIPAL -->
+  <div class="view active" id="chatView">
+    <section class="hero">
+      <div class="robot" id="robot">
+        <div class="hat"></div>
+        <div class="eyes">
+          <div class="eye"></div>
+          <div class="eye"></div>
+        </div>
+        <div class="mouth"></div>
       </div>
-      <div class="mouth"></div>
-    </div>
-    <div class="robot-label">Aurora</div>
-    <div class="robot-sub" id="robotStatus">
-      Lista para conversar contigo 💙
-    </div>
-  </section>
+      <div class="robot-label">Aurora</div>
+      <div class="robot-sub" id="robotStatus">
+        Lista para conversar contigo 💙
+      </div>
+    </section>
 
-  <section class="chat" id="chat" aria-live="polite">
-    <div class="message aura">¡Hola! Soy Aurora. 🌌
+    <section class="chat" id="chat" aria-live="polite">
+      <div class="message aura">¡Hola! Soy Aurora. 🌌
 
 Estoy lista para conversar, acompañarte, resolver dudas y analizar ideas o imágenes contigo.
 
 ¿De qué te gustaría hablar hoy?</div>
-  </section>
+    </section>
 
-  <div class="composer">
-    <div class="input-row">
-      <textarea id="input" rows="1"
-        placeholder="Escribe un mensaje para Aurora..."></textarea>
-      <button class="primary" id="sendBtn">Enviar ↑</button>
+    <div class="composer">
+      <div class="input-row">
+        <textarea id="input" rows="1"
+          placeholder="Escribe un mensaje para Aurora..."></textarea>
+        <button class="primary" id="sendBtn">Enviar ↑</button>
+      </div>
+
+      <img id="imagePreview" alt="Imagen seleccionada">
+
+      <div class="tools">
+        <button class="secondary" id="imageBtn">▧ Imagen</button>
+        <button class="secondary" id="voiceBtn">🎙 Micrófono</button>
+        <button class="secondary" id="readBtn">🔊 Leer última respuesta</button>
+        <button class="secondary" id="clearBtn">⌫ Limpiar chat</button>
+        <input type="file" id="imageInput"
+          accept="image/*" hidden>
+      </div>
     </div>
 
-    <img id="imagePreview" alt="Imagen seleccionada">
+    <p class="note">
+      Aurora es una IA y no sustituye la atención profesional.
+      No introduzcas información privada o sensible.
+    </p>
+  </div>
 
-    <div class="tools">
-      <button class="secondary" id="imageBtn">▧ Imagen</button>
-      <button class="secondary" id="voiceBtn">🎙 Micrófono</button>
-      <button class="secondary" id="readBtn">🔊 Leer última respuesta</button>
-      <button class="secondary" id="clearBtn">⌫ Limpiar chat</button>
-      <input type="file" id="imageInput"
-        accept="image/*" hidden>
+  <!-- VISTA 2: MEMORIA -->
+  <div class="view" id="memoryView">
+    <div class="panel-scroll">
+      <div class="card">
+        <span class="badge" id="memoryStateBadge">Memoria local desactivada</span>
+        <h2>◈ Memoria personal de Aurora</h2>
+        <p>
+          Aquí puedes guardar gustos, tu nombre o cómo prefieres que Aurora te responda. Todo se guarda únicamente en tu navegador.
+        </p>
+
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" id="memoryConsent">
+          Activar memoria local en este dispositivo
+        </label>
+
+        <textarea id="memoryInput" rows="4" maxlength="500"
+          placeholder="Ejemplo: Me llamo Noé, me gusta la guitarra eléctrica, el rock y prefiero explicaciones directas y prácticas."></textarea>
+
+        <div class="row-actions">
+          <button class="primary" id="saveMemoryBtn">Guardar memoria</button>
+          <button class="danger" id="deleteMemoryBtn">Borrar memoria</button>
+          <button class="secondary" data-go-chat>Volver al chat</button>
+        </div>
+        <div class="feedback-msg" id="memoryFeedback"></div>
+      </div>
     </div>
   </div>
 
-  <div class="settings">
-    <label>
-      Personalidad:
-      <select id="personality">
-        <option value="warm">Amable</option>
-        <option value="creative">Creativa</option>
-        <option value="formal">Profesional</option>
-        <option value="curious">Curiosa</option>
-      </select>
-    </label>
+  <!-- VISTA 3: BIENESTAR -->
+  <div class="view" id="wellnessView">
+    <div class="panel-scroll">
+      <div class="card">
+        <h2>♡ Pausa y respiración guiada</h2>
+        <p>
+          Si te sientes saturado o estresado, sigue el ritmo del círculo durante un minuto: inhala 4 segundos, mantén 4 segundos y exhala 4 segundos.
+        </p>
+        <div class="breath-circle" id="breathCircle">Listo</div>
+        <div class="row-actions" style="justify-content:center;">
+          <button class="primary" id="startBreathBtn">Iniciar ejercicio</button>
+          <button class="secondary" id="stopBreathBtn">Detener</button>
+        </div>
+      </div>
 
-    <label>
-      <input type="checkbox" id="memoryConsent">
-      Guardar memoria local voluntariamente
-    </label>
+      <div class="card">
+        <h2>☀ ¿Cómo te sientes hoy?</h2>
+        <p>Elige cómo estás en este momento y Aurora iniciará una charla adaptada a ti:</p>
+        <div class="mood-grid">
+          <button class="secondary mood-btn" data-mood="Me siento tranquilo y con buena energía hoy.">😊 Tranquilo</button>
+          <button class="secondary mood-btn" data-mood="Me siento un poco cansado o desmotivado hoy.">😔 Cansado</button>
+          <button class="secondary mood-btn" data-mood="Me siento estresado o con muchas cosas en la cabeza.">🤯 Estresado</button>
+          <button class="secondary mood-btn" data-mood="Solo quiero platicar y despejar la mente un rato.">💬 Quiero platicar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ℹ Apoyo y orientación</h2>
+        <p>
+          Recuerda que Aurora es una herramienta de acompañamiento conversacional. Si atraviesas un momento muy difícil, hablar con alguien de confianza o un especialista siempre marca la diferencia.
+        </p>
+        <button class="secondary" data-go-chat>Volver al chat</button>
+      </div>
+    </div>
   </div>
 
-  <p class="note">
-    Aurora es una IA y no sustituye la atención profesional.
-    No introduzcas información privada o sensible.
-  </p>
+  <!-- VISTA 4: AJUSTES -->
+  <div class="view" id="settingsView">
+    <div class="panel-scroll">
+      <div class="card">
+        <h2>⚙ Personalidad de Aurora</h2>
+        <p>Elige el estilo con el que Aurora te responderá en el chat:</p>
+        <select id="personality">
+          <option value="warm">Amable (cálida, empática y cercana)</option>
+          <option value="creative">Creativa (imaginativa y entusiasta)</option>
+          <option value="formal">Profesional (clara, objetiva y estructurada)</option>
+          <option value="curious">Curiosa (reflexiva y exploradora)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h2>🔊 Configuración de voz</h2>
+        <p>Ajusta la velocidad con la que Aurora lee sus respuestas en voz alta:</p>
+        <label style="display:block;margin-bottom:8px;color:var(--muted);font-size:13px;">
+          Velocidad de lectura: <strong id="rateLabel">1.0x</strong>
+        </label>
+        <input type="range" id="voiceRate" min="0.7" max="1.4" step="0.1" value="1.0" style="width:100%;max-width:320px;">
+      </div>
+
+      <div class="card">
+        <h2>⚡ Estado del sistema</h2>
+        <p id="serverDiag">Servidor configurado: https://aurora-backend-3q5t.onrender.com</p>
+        <div class="row-actions">
+          <button class="secondary" id="recheckBtn">Probar conexión ahora</button>
+          <button class="secondary" data-go-chat>Volver al chat</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
 </main>
 </div>
@@ -417,8 +597,41 @@ let history = [];
 let lastReply = "";
 let selectedImage = null;
 let busy = false;
+let breathTimer = null;
 
 const memoryKey = "aurora_memory_v1";
+const memoryConsentKey = "aurora_memory_consent_v1";
+const personalityKey = "aurora_personality_v1";
+
+const VIEW_TITLES = {
+  chatView: "Tu espacio de conversación",
+  memoryView: "Memoria de Aurora",
+  wellnessView: "Espacio de bienestar",
+  settingsView: "Ajustes de Aurora"
+};
+
+function switchView(viewId){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = $(viewId);
+  if(target) target.classList.add("active");
+
+  document.querySelectorAll(".nav[data-view]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === viewId);
+  });
+
+  $("pageTitle").textContent = VIEW_TITLES[viewId] || "Aurora 6.0 Ultra";
+}
+
+document.querySelectorAll(".nav[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
+document.querySelectorAll("[data-go-chat]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    switchView("chatView");
+    input.focus();
+  });
+});
 
 function setConnectionStatus(text, isError = false){
   connLabel.textContent = text;
@@ -449,9 +662,21 @@ function setThinking(value){
     "Lista para conversar contigo 💙";
 }
 
+/* Gestión de Memoria */
+function loadMemoryUI(){
+  try{
+    const enabled = localStorage.getItem(memoryConsentKey) === "true";
+    const savedText = localStorage.getItem(memoryKey) || "";
+    $("memoryConsent").checked = enabled;
+    $("memoryInput").value = savedText;
+    $("memoryStateBadge").textContent = enabled
+      ? (savedText ? "Memoria activa y guardada" : "Memoria activa (vacía)")
+      : "Memoria local desactivada";
+  }catch{}
+}
+
 function getMemory(){
   if(!$("memoryConsent").checked) return "";
-
   try{
     return localStorage.getItem(memoryKey) || "";
   }catch{
@@ -459,28 +684,98 @@ function getMemory(){
   }
 }
 
-function saveMemory(){
-  if(!$("memoryConsent").checked) return;
-
-  const text = prompt(
-    "Escribe una preferencia que Aurora pueda recordar. No guardes datos sensibles:"
-  );
-
-  if(!text || !text.trim()) return;
-
+$("memoryConsent").addEventListener("change", () => {
   try{
-    localStorage.setItem(memoryKey, text.trim().slice(0,500));
-    alert("Preferencia guardada en este dispositivo.");
-  }catch{
-    alert("No se pudo guardar la memoria.");
-  }
-}
+    localStorage.setItem(memoryConsentKey, String($("memoryConsent").checked));
+    loadMemoryUI();
+    $("memoryFeedback").textContent = $("memoryConsent").checked
+      ? "Memoria activada. Escribe tus preferencias y presiona Guardar."
+      : "Memoria desactivada. Aurora no usará estos datos.";
+  }catch{}
+});
 
+$("saveMemoryBtn").addEventListener("click", () => {
+  const text = $("memoryInput").value.trim().slice(0, 500);
+  try{
+    $("memoryConsent").checked = true;
+    localStorage.setItem(memoryConsentKey, "true");
+    localStorage.setItem(memoryKey, text);
+    loadMemoryUI();
+    $("memoryFeedback").textContent = "✓ Preferencias guardadas correctamente.";
+  }catch{
+    $("memoryFeedback").textContent = "No se pudo guardar en este navegador.";
+  }
+});
+
+$("deleteMemoryBtn").addEventListener("click", () => {
+  try{
+    localStorage.removeItem(memoryKey);
+    localStorage.setItem(memoryConsentKey, "false");
+    $("memoryInput").value = "";
+    $("memoryConsent").checked = false;
+    loadMemoryUI();
+    $("memoryFeedback").textContent = "Memoria borrada por completo.";
+  }catch{}
+});
+
+/* Bienestar: Respiración y Estado de ánimo */
+$("startBreathBtn").addEventListener("click", () => {
+  clearInterval(breathTimer);
+  const circle = $("breathCircle");
+  const steps = [
+    { label: "Inhala...", expand: true },
+    { label: "Mantén...", expand: true },
+    { label: "Exhala...", expand: false }
+  ];
+  let i = 0;
+  const runStep = () => {
+    const step = steps[i % steps.length];
+    circle.textContent = step.label;
+    circle.classList.toggle("expand", step.expand);
+    i++;
+  };
+  runStep();
+  breathTimer = setInterval(runStep, 4000);
+});
+
+$("stopBreathBtn").addEventListener("click", () => {
+  clearInterval(breathTimer);
+  const circle = $("breathCircle");
+  circle.textContent = "Listo";
+  circle.classList.remove("expand");
+});
+
+document.querySelectorAll(".mood-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    switchView("chatView");
+    input.value = btn.dataset.mood;
+    sendMessage();
+  });
+});
+
+/* Ajustes */
+try{
+  const savedPers = localStorage.getItem(personalityKey);
+  if(savedPers) $("personality").value = savedPers;
+}catch{}
+
+$("personality").addEventListener("change", () => {
+  try{
+    localStorage.setItem(personalityKey, $("personality").value);
+  }catch{}
+});
+
+$("voiceRate").addEventListener("input", () => {
+  $("rateLabel").textContent = Number($("voiceRate").value).toFixed(1) + "x";
+});
+
+$("recheckBtn").addEventListener("click", checkConnection);
+
+/* Envío de mensajes */
 async function sendMessage(){
   if(busy) return;
 
   const text = input.value.trim();
-
   if(!text && !selectedImage) return;
 
   if(text.length > 4000){
@@ -504,7 +799,6 @@ async function sendMessage(){
   };
 
   history.push(currentMessage);
-
   if(history.length > 12){
     history = history.slice(-12);
   }
@@ -573,6 +867,7 @@ input.addEventListener("keydown",event=>{
 });
 
 $("newBtn").onclick = ()=>{
+  switchView("chatView");
   history = [];
   chat.innerHTML = "";
   lastReply = "";
@@ -580,48 +875,11 @@ $("newBtn").onclick = ()=>{
 };
 
 $("clearBtn").onclick = ()=>{
-  if(confirm("¿Quieres limpiar esta conversación?")){
-    history = [];
-    chat.innerHTML = "";
-    lastReply = "";
-    addMessage("Conversación limpia. Aquí estoy. 💙","aura");
-  }
+  history = [];
+  chat.innerHTML = "";
+  lastReply = "";
+  addMessage("Conversación limpia. Aquí estoy. 💙","aura");
 };
-
-$("memoryBtn").onclick = ()=>{
-  const memory = getMemory();
-
-  if(memory){
-    alert("Memoria guardada: " + memory);
-  }else{
-    alert("No hay memoria activa. Activa la casilla de memoria y guarda una preferencia.");
-  }
-};
-
-$("settingsBtn").onclick = ()=>{
-  alert("Puedes cambiar mi personalidad y controlar la memoria desde los controles de esta pantalla.");
-};
-
-$("helpBtn").onclick = ()=>{
-  alert(
-    "Estoy aquí para escucharte. Si estás atravesando una situación difícil, también puedes buscar apoyo de una persona de confianza o de un profesional."
-  );
-};
-
-$("homeBtn").onclick = ()=>{
-  $("input").focus();
-};
-
-$("memoryConsent").addEventListener("change",event=>{
-  if(event.target.checked){
-    saveMemory();
-  }else{
-    try{
-      localStorage.removeItem(memoryKey);
-    }catch{}
-    alert("La memoria local se desactivó y se borró.");
-  }
-});
 
 $("imageBtn").onclick = ()=>$("imageInput").click();
 
@@ -647,17 +905,17 @@ $("imageInput").addEventListener("change",event=>{
 });
 
 $("readBtn").onclick = ()=>{
-  if(!lastReply) return alert("Aurora todavía no tiene una respuesta.");
+  if(!lastReply) return;
 
   if(!("speechSynthesis" in window)){
-    return alert("Tu navegador no admite lectura de voz.");
+    return;
   }
 
   speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(lastReply);
   utterance.lang = "es-MX";
-  utterance.rate = 1;
+  utterance.rate = Number($("voiceRate").value) || 1;
   utterance.onstart = ()=>robot.classList.add("speaking");
   utterance.onend = ()=>robot.classList.remove("speaking");
 
@@ -670,7 +928,8 @@ $("voiceBtn").onclick = ()=>{
     window.webkitSpeechRecognition;
 
   if(!SpeechRecognition){
-    return alert("El reconocimiento de voz no está disponible en este navegador.");
+    $("robotStatus").textContent = "Tu navegador no soporta micrófono.";
+    return;
   }
 
   const recognition = new SpeechRecognition();
@@ -698,6 +957,7 @@ $("voiceBtn").onclick = ()=>{
 };
 
 async function checkConnection(){
+  setConnectionStatus("● Verificando servidor...");
   try{
     const response = await fetch(`${API_BASE_URL}/api/health`);
     const data = await response.json();
@@ -711,6 +971,7 @@ async function checkConnection(){
   }
 }
 
+loadMemoryUI();
 checkConnection();
 </script>
 </body>
