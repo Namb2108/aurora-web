@@ -22,7 +22,8 @@ html,body{
   margin:0;
   padding:0;
   width:100%;
-  height:100%;
+  min-height:100dvh;
+  overflow-x:hidden;
   background:var(--bg);
   color:var(--text);
   font-family:system-ui,Arial,sans-serif;
@@ -33,7 +34,7 @@ button{cursor:pointer}
   width:100%;
   max-width:none;
   height:100dvh;
-  min-height:100%;
+  min-height:100dvh;
   margin:0;
   padding:12px;
   display:grid;
@@ -381,28 +382,171 @@ select{
   margin-top:8px;
 }
 
-@media(max-width:700px){
+/* Vista limpia adaptada exclusivamente para teléfono */
+@media(max-width:768px){
   .app{
     grid-template-columns:1fr;
     grid-template-rows:auto 1fr;
     padding:8px;
-    height:100dvh;
+    gap:10px;
+    min-height:100dvh;
+    height:auto;
   }
-  .sidebar{padding:12px}
+  .sidebar{
+    padding:10px 12px;
+    border-radius:14px;
+    gap:8px;
+  }
+  .logo{
+    font-size:20px;
+    margin-bottom:4px;
+    letter-spacing:1.5px;
+  }
   .sidebar .nav{
-    display:inline-block;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
     width:auto;
-    padding:9px;
+    flex:1 1 auto;
+    padding:8px 10px;
+    margin:2px;
     font-size:12px;
     border-left:0;
+    border-radius:10px;
+    text-align:center;
   }
   .sidebar .nav.active{
     border-bottom:2px solid var(--cyan);
   }
-  .logo{margin-bottom:8px}
   .sidebar-bottom{display:none}
-  .main{padding:12px}
-  .chat{min-height:140px}
+
+  .main{
+    padding:12px;
+    border-radius:14px;
+  }
+  .topbar{
+    gap:6px;
+    padding-bottom:8px;
+  }
+  .topbar h1{
+    font-size:17px;
+  }
+  .status{
+    font-size:11px;
+  }
+
+  .hero{
+    padding:8px 6px 4px;
+  }
+  .robot{
+    width:78px;
+    height:78px;
+    border-width:4px;
+  }
+  .hat{
+    width:60px;
+    height:22px;
+    left:5px;
+    top:-15px;
+  }
+  .hat:after{
+    width:12px;
+    height:12px;
+    top:-8px;
+    left:24px;
+  }
+  .eyes{
+    gap:16px;
+    padding-top:22px;
+  }
+  .eye{
+    width:11px;
+    height:15px;
+  }
+  .mouth{
+    width:18px;
+    height:8px;
+    border-bottom-width:3px;
+    margin:7px auto;
+  }
+  .robot-label{
+    font-size:15px;
+    margin-top:6px;
+  }
+  .robot-sub{
+    font-size:11.5px;
+  }
+
+  .chat{
+    min-height:170px;
+    padding:12px;
+    margin-top:8px;
+    border-radius:14px;
+  }
+  .message{
+    max-width:92%;
+    padding:10px 13px;
+    margin:8px 0;
+    font-size:14px;
+    line-height:1.45;
+    border-radius:13px;
+  }
+
+  .composer{
+    margin-top:10px;
+  }
+  .input-row{
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:8px;
+  }
+  .input-row textarea,
+  textarea,
+  input[type="text"]{
+    font-size:16px;
+    min-height:46px;
+    max-height:120px;
+    padding:10px 12px;
+    border-radius:12px;
+  }
+  button.primary{
+    padding:0 14px;
+    min-height:46px;
+    border-radius:12px;
+    font-size:14px;
+    white-space:nowrap;
+  }
+
+  .tools{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-top:8px;
+  }
+  .tools button{
+    width:100%;
+    padding:9px 10px;
+    font-size:12.5px;
+    border-radius:10px;
+  }
+
+  .card{
+    padding:14px;
+    border-radius:14px;
+  }
+  .mood-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .mood-btn{
+    width:100%;
+    text-align:center;
+  }
+  .note{
+    font-size:10.5px;
+    margin-top:8px;
+  }
 }
 </style>
 </head>
