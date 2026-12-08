@@ -2,648 +2,1077 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aurora 7.0 | Humanista</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Aurora 6.0 Ultra</title>
 
 <style>
-:root {
-  --bg: #07121e;
-  --panel: #102337;
-  --panel2: #142c42;
-  --cyan: #54e5f2;
-  --blue: #4c9dff;
-  --text: #edfaff;
-  --muted: #91aebf;
+:root{
+  --bg:#101827;
+  --panel:#1a2940;
+  --panel2:#223650;
+  --cyan:#78ddfa;
+  --purple:#aa9bff;
+  --text:#f2f7ff;
+  --muted:#a9bad0;
+  --border:#344965;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100dvh;
+  overflow-x:hidden;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{
+  width:100%;
+  max-width:none;
+  height:100dvh;
+  min-height:100dvh;
+  margin:0;
+  padding:12px;
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:14px;
+}
+.sidebar,.main{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.sidebar{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+}
+.logo{
+  color:var(--cyan);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+.nav{
+  display:block;
+  width:100%;
+  text-align:left;
+  color:var(--text);
+  background:transparent;
+  border:0;
+  padding:13px;
+  border-radius:11px;
+  margin:5px 0;
+  transition:background .15s;
+}
+.nav:hover,.nav.active{background:var(--panel2)}
+.nav.active{
+  border-left:3px solid var(--cyan);
+  font-weight:600;
+}
+.sidebar-bottom{
+  margin-top:auto;
+  border-top:1px solid var(--border);
+  padding-top:15px;
+  color:var(--muted);
+  font-size:12px;
+}
+.main{
+  padding:18px;
+  min-width:0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding-bottom:8px;
+  border-bottom:1px solid #283b54;
+}
+.topbar h1{font-size:21px;margin:0}
+.status{
+  color:#86e7c1;
+  font-size:12px;
+}
+.status.error{color:#ff9b9b}
+
+/* Vistas / Secciones */
+.view{
+  display:none;
+  flex:1;
+  min-height:0;
+  flex-direction:column;
+}
+.view.active{
+  display:flex;
 }
 
-* {
-  box-sizing: border-box;
+.hero{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 10px 8px;
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 50% 0%, #173c58, transparent 50%),
-    var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.robot{
+  position:relative;
+  width:100px;
+  height:100px;
+  border-radius:43%;
+  border:5px solid #c4f5ff;
+  background:linear-gradient(145deg,#a7edff,#5abbdc);
+  box-shadow:0 0 35px #55d9ff66;
+  animation:float 3s ease-in-out infinite;
 }
-
-.app {
-  width: 100%;
-  max-width: 1150px;
-  height: 95vh;
-  display: grid;
-  grid-template-columns: 270px 1fr;
-  background: #0b1b2b;
-  border: 1px solid #25445c;
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 0 60px #0008;
-}
-
-/* BARRA LATERAL */
-
-.sidebar {
-  background: #0c2032;
-  padding: 25px 18px;
-  border-right: 1px solid #25445c;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 22px;
-  font-weight: bold;
-  color: var(--cyan);
-}
-
-.brand-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #63efff, #367bda);
-  display: grid;
-  place-items: center;
-  color: #061727;
-  font-size: 23px;
-}
-
-.section-label {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-top: 15px;
-}
-
-.mode-button {
-  padding: 12px;
-  border-radius: 10px;
-  background: #142c40;
-  border: 1px solid #294a61;
-  color: var(--text);
-  cursor: pointer;
-}
-
-.mode-button:hover {
-  border-color: var(--cyan);
-}
-
-.sidebar select {
-  width: 100%;
-  padding: 12px;
-  background: #142c40;
-  color: white;
-  border: 1px solid #31536b;
-  border-radius: 10px;
-}
-
-.sidebar-note {
-  margin-top: auto;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-/* CHAT */
-
-.main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.topbar {
-  height: 65px;
-  padding: 0 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #25445c;
-}
-
-.status {
-  color: #72f5c4;
-  font-size: 12px;
-}
-
-.status::before {
-  content: "● ";
-}
-
-.chat {
-  flex: 1;
-  padding: 25px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* ROBOT */
-
-.robot-area {
-  display: flex;
-  justify-content: center;
-  padding-top: 10px;
-}
-
-.robot {
-  width: 130px;
-  height: 115px;
-  position: relative;
-  animation: float 3s ease-in-out infinite;
-}
-
-.head {
-  width: 105px;
-  height: 90px;
-  margin: auto;
-  border-radius: 42% 42% 35% 35%;
-  background: linear-gradient(145deg, #a3f5ff, #43b9e7 65%, #2478ba);
-  box-shadow:
-    inset -8px -8px 15px #17699b,
-    inset 7px 7px 12px #d5ffff,
-    0 0 28px #45dff088;
-  position: relative;
-  z-index: 2;
-}
-
-.hat {
-  position: absolute;
-  z-index: 4;
-  width: 108px;
-  height: 35px;
-  top: -9px;
-  left: 11px;
-  border-radius: 50% 50% 20% 20%;
-  background: repeating-linear-gradient(
-    90deg,
-    #ff718b 0 13px,
-    #ffd36c 13px 26px,
-    #66dfb0 26px 39px,
-    #9b8aff 39px 52px
+.hat{
+  position:absolute;
+  width:76px;
+  height:27px;
+  left:7px;
+  top:-19px;
+  border-radius:35px 35px 8px 8px;
+  background:repeating-linear-gradient(
+    45deg,#e99aaf 0 12px,
+    #f4d27c 12px 24px,
+    #899ee9 24px 36px
   );
-  transform: rotate(-5deg);
-  box-shadow: inset 0 -5px 5px #0003;
+}
+.hat:after{
+  content:"";
+  position:absolute;
+  width:15px;height:15px;
+  background:#f4d27c;
+  border-radius:50%;
+  top:-10px;left:30px;
+}
+.eyes{
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  padding-top:30px;
+}
+.eye{
+  width:14px;height:19px;
+  background:#172a42;
+  border-radius:50%;
+  animation:blink 5s infinite;
+}
+.mouth{
+  width:22px;height:10px;
+  border-bottom:4px solid #172a42;
+  border-radius:50%;
+  margin:9px auto;
+}
+.robot.thinking{
+  animation:think .7s ease-in-out infinite alternate;
+}
+.robot.speaking .mouth{
+  animation:talk .3s infinite alternate;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes blink{
+  0%,46%,50%,100%{transform:scaleY(1)}
+  48%{transform:scaleY(.1)}
+}
+@keyframes think{
+  from{transform:rotate(-4deg) translateY(-2px)}
+  to{transform:rotate(4deg) translateY(-7px)}
+}
+@keyframes talk{
+  from{height:5px}
+  to{height:15px}
+}
+.robot-label{
+  color:var(--cyan);
+  font-weight:bold;
+  margin-top:8px;
+}
+.robot-sub{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:2px;
+}
+.chat{
+  flex:1;
+  min-height:180px;
+  overflow-y:auto;
+  background:#111d30;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  margin-top:10px;
+}
+.message{
+  padding:12px 15px;
+  border-radius:15px;
+  margin:10px 0;
+  line-height:1.55;
+  max-width:85%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.aura{
+  background:#294866;
+  margin-right:auto;
+}
+.user{
+  background:#286b91;
+  margin-left:auto;
+}
+.chat-img{
+  display:block;
+  max-width:180px;
+  max-height:140px;
+  border-radius:10px;
+  margin-top:8px;
+}
+.composer{
+  margin-top:12px;
+}
+.input-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+textarea,input[type="text"]{
+  width:100%;
+  padding:13px;
+  color:white;
+  background:#111d30;
+  border:1px solid #526b89;
+  border-radius:13px;
+}
+.input-row textarea{
+  flex:1;
+  min-width:120px;
+  resize:vertical;
+  min-height:50px;
+  max-height:150px;
+}
+button.primary{
+  background:var(--cyan);
+  color:#102033;
+  border:0;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:bold;
+}
+button.secondary{
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  padding:10px 13px;
+  border-radius:11px;
+}
+button.danger{
+  background:#4a2330;
+  color:#ffb3c1;
+  border:1px solid #7a364b;
+  padding:10px 13px;
+  border-radius:11px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tools{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:9px;
+}
+.tools button{font-size:12px}
+select{
+  background:#111d30;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px;
+  width:100%;
+  max-width:320px;
+}
+.note{
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+  margin-top:10px;
+}
+#imagePreview{
+  max-width:120px;
+  max-height:100px;
+  display:none;
+  border-radius:10px;
+  margin-top:8px;
 }
 
-.hat::after {
-  content: "";
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  background: #fff0a4;
-  border-radius: 50%;
-  top: -12px;
-  right: 12px;
+/* Tarjetas internas para Memoria, Bienestar y Ajustes */
+.panel-scroll{
+  flex:1;
+  overflow-y:auto;
+  padding-top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.card{
+  background:#111d30;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+}
+.card h2{
+  margin:0 0 8px 0;
+  font-size:17px;
+  color:var(--cyan);
+}
+.card p{
+  margin:0 0 12px 0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+.row-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  background:var(--panel2);
+  color:var(--cyan);
+  margin-bottom:10px;
+}
+.breath-circle{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  margin:14px auto;
+  background:radial-gradient(circle,#78ddfa55,#223650);
+  border:2px solid var(--cyan);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:var(--text);
+  transition:transform 4s ease-in-out;
+}
+.breath-circle.expand{
+  transform:scale(1.28);
+}
+.mood-grid{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.feedback-msg{
+  font-size:13px;
+  color:#86e7c1;
+  margin-top:8px;
 }
 
-.eyes {
-  position: absolute;
-  top: 37px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-}
+/* Vista limpia adaptada exclusivamente para teléfono */
+@media(max-width:768px){
+  .app{
+    grid-template-columns:1fr;
+    grid-template-rows:auto 1fr;
+    padding:8px;
+    gap:10px;
+    min-height:100dvh;
+    height:auto;
+  }
+  .sidebar{
+    padding:10px 12px;
+    border-radius:14px;
+    gap:8px;
+  }
+  .logo{
+    font-size:20px;
+    margin-bottom:4px;
+    letter-spacing:1.5px;
+  }
+  .sidebar .nav{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:auto;
+    flex:1 1 auto;
+    padding:8px 10px;
+    margin:2px;
+    font-size:12px;
+    border-left:0;
+    border-radius:10px;
+    text-align:center;
+  }
+  .sidebar .nav.active{
+    border-bottom:2px solid var(--cyan);
+  }
+  .sidebar-bottom{display:none}
 
-.eye {
-  width: 12px;
-  height: 17px;
-  border-radius: 50%;
-  background: #06253d;
-  animation: blink 5s infinite;
-}
-
-.mouth {
-  position: absolute;
-  top: 64px;
-  left: 44px;
-  width: 18px;
-  height: 8px;
-  border-bottom: 3px solid #15516e;
-  border-radius: 50%;
-}
-
-.cheek {
-  position: absolute;
-  top: 61px;
-  width: 12px;
-  height: 7px;
-  background: #ff91b5;
-  border-radius: 50%;
-  opacity: .8;
-}
-
-.cheek.left { left: 14px; }
-.cheek.right { right: 14px; }
-
-.robot-caption {
-  text-align: center;
-  color: var(--cyan);
-  font-size: 12px;
-  margin-top: 8px;
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes blink {
-  0%, 45%, 48%, 100% { transform: scaleY(1); }
-  46%, 47% { transform: scaleY(.1); }
-}
-
-/* MENSAJES */
-
-.message {
-  max-width: 82%;
-  padding: 15px 17px;
-  border-radius: 15px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.bot {
-  align-self: flex-start;
-  background: #142e43;
-  border: 1px solid #28516c;
-}
-
-.user {
-  align-self: flex-end;
-  background: linear-gradient(135deg, #176c91, #2454a0);
-}
-
-.sender {
-  display: block;
-  font-size: 11px;
-  color: var(--cyan);
-  margin-bottom: 6px;
-  font-weight: bold;
-}
-
-.typing {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* ENTRADA */
-
-.input-area {
-  padding: 17px 20px;
-  border-top: 1px solid #25445c;
-  background: #0c1e2e;
-}
-
-.input-box {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  background: #142b3e;
-  border: 1px solid #31536b;
-  padding: 8px;
-  border-radius: 15px;
-}
-
-.input-box textarea {
-  flex: 1;
-  resize: none;
-  min-height: 42px;
-  max-height: 120px;
-  border: none;
-  outline: none;
-  color: white;
-  background: transparent;
-  padding: 10px;
-  font-family: inherit;
-  font-size: 14px;
-}
-
-.input-box button {
-  border: none;
-  border-radius: 10px;
-  padding: 12px 16px;
-  background: linear-gradient(135deg, #55e7ef, #438cf2);
-  color: #061827;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.input-box button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.tools {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 12px;
-  font-size: 11px;
-  color: var(--muted);
-  gap: 10px;
-}
-
-.tools button {
-  background: transparent;
-  border: none;
-  color: var(--cyan);
-  cursor: pointer;
-}
-
-@media(max-width: 700px) {
-  .app {
-    height: 100vh;
-    border-radius: 0;
-    grid-template-columns: 1fr;
+  .main{
+    padding:12px;
+    border-radius:14px;
+  }
+  .topbar{
+    gap:6px;
+    padding-bottom:8px;
+  }
+  .topbar h1{
+    font-size:17px;
+  }
+  .status{
+    font-size:11px;
   }
 
-  .sidebar {
-    display: none;
+  .hero{
+    padding:8px 6px 4px;
+  }
+  .robot{
+    width:78px;
+    height:78px;
+    border-width:4px;
+  }
+  .hat{
+    width:60px;
+    height:22px;
+    left:5px;
+    top:-15px;
+  }
+  .hat:after{
+    width:12px;
+    height:12px;
+    top:-8px;
+    left:24px;
+  }
+  .eyes{
+    gap:16px;
+    padding-top:22px;
+  }
+  .eye{
+    width:11px;
+    height:15px;
+  }
+  .mouth{
+    width:18px;
+    height:8px;
+    border-bottom-width:3px;
+    margin:7px auto;
+  }
+  .robot-label{
+    font-size:15px;
+    margin-top:6px;
+  }
+  .robot-sub{
+    font-size:11.5px;
   }
 
-  .message {
-    max-width: 95%;
+  .chat{
+    min-height:170px;
+    padding:12px;
+    margin-top:8px;
+    border-radius:14px;
+  }
+  .message{
+    max-width:92%;
+    padding:10px 13px;
+    margin:8px 0;
+    font-size:14px;
+    line-height:1.45;
+    border-radius:13px;
+  }
+
+  .composer{
+    margin-top:10px;
+  }
+  .input-row{
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:8px;
+  }
+  .input-row textarea,
+  textarea,
+  input[type="text"]{
+    font-size:16px;
+    min-height:46px;
+    max-height:120px;
+    padding:10px 12px;
+    border-radius:12px;
+  }
+  button.primary{
+    padding:0 14px;
+    min-height:46px;
+    border-radius:12px;
+    font-size:14px;
+    white-space:nowrap;
+  }
+
+  .tools{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-top:8px;
+  }
+  .tools button{
+    width:100%;
+    padding:9px 10px;
+    font-size:12.5px;
+    border-radius:10px;
+  }
+
+  .card{
+    padding:14px;
+    border-radius:14px;
+  }
+  .mood-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .mood-btn{
+    width:100%;
+    text-align:center;
+  }
+  .note{
+    font-size:10.5px;
+    margin-top:8px;
   }
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
-  <aside class="sidebar">
+<aside class="sidebar">
+  <div class="logo">✦ AURORA</div>
 
-    <div class="brand">
-      <div class="brand-icon">✦</div>
-      AURORA
-    </div>
+  <button class="nav active" data-view="chatView" id="homeBtn">⌂ Inicio</button>
+  <button class="nav" id="newBtn">＋ Nueva conversación</button>
+  <button class="nav" data-view="memoryView" id="memoryBtn">◈ Memoria</button>
+  <button class="nav" data-view="wellnessView" id="helpBtn">♡ Bienestar</button>
+  <button class="nav" data-view="settingsView" id="settingsBtn">⚙ Ajustes</button>
 
-    <div class="section-label">PERSONALIDAD</div>
+  <div class="sidebar-bottom">
+    AURORA 6.0 ULTRA<br>
+    Inteligencia artificial conversacional
+  </div>
+</aside>
 
-    <select id="personality">
-      <option value="normal">Aurora clásica</option>
-      <option value="energetic">Enérgica</option>
-      <option value="philosophical">Filosófica</option>
-      <option value="poetic">Poética</option>
-      <option value="humanist">Humanista</option>
-      <option value="scientific">Científica</option>
-      <option value="motivational">Motivadora</option>
-      <option value="academic">Académica</option>
-      <option value="humorous">Divertida</option>
-    </select>
+<main class="main">
 
-    <div class="section-label">HERRAMIENTAS</div>
+  <div class="topbar">
+    <h1 id="pageTitle">Tu espacio de conversación</h1>
+    <span class="status" id="connection">● Conectando con servidor...</span>
+  </div>
 
-    <button class="mode-button" onclick="clearChat()">
-      ✧ Nueva conversación
-    </button>
-
-    <button class="mode-button" onclick="readLastAnswer()">
-      ♫ Escuchar última respuesta
-    </button>
-
-    <button class="mode-button" onclick="toggleVoice()">
-      🎙 Dictado por voz
-    </button>
-
-    <div class="section-label">IDENTIDAD</div>
-
-    <div class="sidebar-note">
-      Aurora 7.0 Humanista<br>
-      Una inteligencia orientada al conocimiento, la creatividad, la empatía y el pensamiento crítico.
-      <br><br>
-      «La curiosidad es el comienzo de toda gran aventura intelectual».
-    </div>
-
-  </aside>
-
-  <main class="main">
-
-    <header class="topbar">
-      <strong>Aurora 7.0</strong>
-      <span class="status" id="status">Comprobando conexión</span>
-    </header>
-
-    <section class="chat" id="chat">
-
-      <div>
-        <div class="robot-area">
-          <div class="robot">
-            <div class="hat"></div>
-            <div class="head">
-              <div class="eyes">
-                <div class="eye"></div>
-                <div class="eye"></div>
-              </div>
-              <div class="cheek left"></div>
-              <div class="cheek right"></div>
-              <div class="mouth"></div>
-            </div>
-          </div>
+  <!-- VISTA 1: CHAT PRINCIPAL -->
+  <div class="view active" id="chatView">
+    <section class="hero">
+      <div class="robot" id="robot">
+        <div class="hat"></div>
+        <div class="eyes">
+          <div class="eye"></div>
+          <div class="eye"></div>
         </div>
-        <div class="robot-caption">AURORA · SISTEMA HUMANISTA</div>
+        <div class="mouth"></div>
       </div>
-
-      <div class="message bot">
-        <span class="sender">AURORA</span>
-        ¡Saludos, mente curiosa! ✨
-
-        Soy Aurora. Me interesa explorar contigo las ideas, la ciencia, la filosofía, la historia y todas esas preguntas que hacen interesante la existencia.
-
-        No necesitas tener todas las respuestas para comenzar. A veces, una buena pregunta es el primer paso hacia un descubrimiento extraordinario.
-
-        ¿Qué vamos a descubrir hoy?
+      <div class="robot-label">Aurora</div>
+      <div class="robot-sub" id="robotStatus">
+        Lista para conversar contigo 💙
       </div>
-
     </section>
 
-    <footer class="input-area">
+    <section class="chat" id="chat" aria-live="polite">
+      <div class="message aura">¡Hola! Soy Aurora. 🌌
 
-      <div class="input-box">
-        <textarea id="prompt" placeholder="Escribe algo para Aurora..."></textarea>
-        <button id="send" onclick="sendMessage()">Enviar ➤</button>
+Estoy lista para conversar, acompañarte, resolver dudas y analizar ideas o imágenes contigo.
+
+¿De qué te gustaría hablar hoy?</div>
+    </section>
+
+    <div class="composer">
+      <div class="input-row">
+        <textarea id="input" rows="1"
+          placeholder="Escribe un mensaje para Aurora..."></textarea>
+        <button class="primary" id="sendBtn">Enviar ↑</button>
       </div>
+
+      <img id="imagePreview" alt="Imagen seleccionada">
 
       <div class="tools">
-        <span>Piensa · Aprende · Crea · Comparte</span>
-        <button onclick="document.getElementById('image').click()">＋ Imagen</button>
-        <input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="secondary" id="imageBtn">▧ Imagen</button>
+        <button class="secondary" id="voiceBtn">🎙 Micrófono</button>
+        <button class="secondary" id="readBtn">🔊 Leer última respuesta</button>
+        <button class="secondary" id="clearBtn">⌫ Limpiar chat</button>
+        <input type="file" id="imageInput"
+          accept="image/*" hidden>
+      </div>
+    </div>
+
+    <p class="note">
+      Aurora es una IA y no sustituye la atención profesional.
+      No introduzcas información privada o sensible.
+    </p>
+  </div>
+
+  <!-- VISTA 2: MEMORIA -->
+  <div class="view" id="memoryView">
+    <div class="panel-scroll">
+      <div class="card">
+        <span class="badge" id="memoryStateBadge">Memoria local desactivada</span>
+        <h2>◈ Memoria personal de Aurora</h2>
+        <p>
+          Aquí puedes guardar gustos, tu nombre o cómo prefieres que Aurora te responda. Todo se guarda únicamente en tu navegador.
+        </p>
+
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" id="memoryConsent">
+          Activar memoria local en este dispositivo
+        </label>
+
+        <textarea id="memoryInput" rows="4" maxlength="500"
+          placeholder="Ejemplo: Me llamo Noé, me gusta la guitarra eléctrica, el rock y prefiero explicaciones directas y prácticas."></textarea>
+
+        <div class="row-actions">
+          <button class="primary" id="saveMemoryBtn">Guardar memoria</button>
+          <button class="danger" id="deleteMemoryBtn">Borrar memoria</button>
+          <button class="secondary" data-go-chat>Volver al chat</button>
+        </div>
+        <div class="feedback-msg" id="memoryFeedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISTA 3: BIENESTAR -->
+  <div class="view" id="wellnessView">
+    <div class="panel-scroll">
+      <div class="card">
+        <h2>♡ Pausa y respiración guiada</h2>
+        <p>
+          Si te sientes saturado o estresado, sigue el ritmo del círculo durante un minuto: inhala 4 segundos, mantén 4 segundos y exhala 4 segundos.
+        </p>
+        <div class="breath-circle" id="breathCircle">Listo</div>
+        <div class="row-actions" style="justify-content:center;">
+          <button class="primary" id="startBreathBtn">Iniciar ejercicio</button>
+          <button class="secondary" id="stopBreathBtn">Detener</button>
+        </div>
       </div>
 
-    </footer>
+      <div class="card">
+        <h2>☀ ¿Cómo te sientes hoy?</h2>
+        <p>Elige cómo estás en este momento y Aurora iniciará una charla adaptada a ti:</p>
+        <div class="mood-grid">
+          <button class="secondary mood-btn" data-mood="Me siento tranquilo y con buena energía hoy.">😊 Tranquilo</button>
+          <button class="secondary mood-btn" data-mood="Me siento un poco cansado o desmotivado hoy.">😔 Cansado</button>
+          <button class="secondary mood-btn" data-mood="Me siento estresado o con muchas cosas en la cabeza.">🤯 Estresado</button>
+          <button class="secondary mood-btn" data-mood="Solo quiero platicar y despejar la mente un rato.">💬 Quiero platicar</button>
+        </div>
+      </div>
 
-  </main>
+      <div class="card">
+        <h2>ℹ Apoyo y orientación</h2>
+        <p>
+          Recuerda que Aurora es una herramienta de acompañamiento conversacional. Si atraviesas un momento muy difícil, hablar con alguien de confianza o un especialista siempre marca la diferencia.
+        </p>
+        <button class="secondary" data-go-chat>Volver al chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISTA 4: AJUSTES -->
+  <div class="view" id="settingsView">
+    <div class="panel-scroll">
+      <div class="card">
+        <h2>⚙ Personalidad de Aurora</h2>
+        <p>Elige el estilo con el que Aurora te responderá en el chat:</p>
+        <select id="personality">
+          <option value="warm">Amable (cálida, empática y cercana)</option>
+          <option value="creative">Creativa (imaginativa y entusiasta)</option>
+          <option value="formal">Profesional (clara, objetiva y estructurada)</option>
+          <option value="curious">Curiosa (reflexiva y exploradora)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h2>🔊 Configuración de voz</h2>
+        <p>Ajusta la velocidad con la que Aurora lee sus respuestas en voz alta:</p>
+        <label style="display:block;margin-bottom:8px;color:var(--muted);font-size:13px;">
+          Velocidad de lectura: <strong id="rateLabel">1.0x</strong>
+        </label>
+        <input type="range" id="voiceRate" min="0.7" max="1.4" step="0.1" value="1.0" style="width:100%;max-width:320px;">
+      </div>
+
+      <div class="card">
+        <h2>⚡ Estado del sistema</h2>
+        <p id="serverDiag">Servidor configurado: https://aurora-backend-3q5t.onrender.com</p>
+        <div class="row-actions">
+          <button class="secondary" id="recheckBtn">Probar conexión ahora</button>
+          <button class="secondary" data-go-chat>Volver al chat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
 </div>
 
 <script>
-const chat = document.getElementById("chat");
-const promptInput = document.getElementById("prompt");
-const sendButton = document.getElementById("send");
-const statusText = document.getElementById("status");
+const API_BASE_URL = "https://aurora-backend-3q5t.onrender.com";
 
-let messages = [];
+const $ = id => document.getElementById(id);
+
+const chat = $("chat");
+const input = $("input");
+const robot = $("robot");
+const connLabel = $("connection");
+
+let history = [];
+let lastReply = "";
 let selectedImage = null;
-let lastAnswer = "";
+let busy = false;
+let breathTimer = null;
 
-const personalityNames = {
-  normal: "equilibrada",
-  energetic: "enérgica",
-  philosophical: "filosófica",
-  poetic: "poética",
-  humanist: "humanista",
-  scientific: "científica",
-  motivational: "motivadora",
-  academic: "académica",
-  humorous: "divertida"
+const memoryKey = "aurora_memory_v1";
+const memoryConsentKey = "aurora_memory_consent_v1";
+const personalityKey = "aurora_personality_v1";
+
+const VIEW_TITLES = {
+  chatView: "Tu espacio de conversación",
+  memoryView: "Memoria de Aurora",
+  wellnessView: "Espacio de bienestar",
+  settingsView: "Ajustes de Aurora"
 };
 
-function addMessage(text, type) {
+function switchView(viewId){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = $(viewId);
+  if(target) target.classList.add("active");
+
+  document.querySelectorAll(".nav[data-view]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === viewId);
+  });
+
+  $("pageTitle").textContent = VIEW_TITLES[viewId] || "Aurora 6.0 Ultra";
+}
+
+document.querySelectorAll(".nav[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
+document.querySelectorAll("[data-go-chat]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    switchView("chatView");
+    input.focus();
+  });
+});
+
+function setConnectionStatus(text, isError = false){
+  connLabel.textContent = text;
+  connLabel.classList.toggle("error", isError);
+}
+
+function addMessage(text, type, imageSrc = null){
   const div = document.createElement("div");
   div.className = "message " + type;
+  div.textContent = text;
 
-  const sender = document.createElement("span");
-  sender.className = "sender";
-  sender.textContent = type === "bot" ? "AURORA" : "TÚ";
+  if(imageSrc){
+    const img = document.createElement("img");
+    img.src = imageSrc;
+    img.alt = "Imagen enviada";
+    img.className = "chat-img";
+    div.appendChild(img);
+  }
 
-  const content = document.createElement("div");
-  content.textContent = text;
-
-  div.append(sender, content);
   chat.appendChild(div);
   chat.scrollTop = chat.scrollHeight;
 }
 
-function addTyping() {
-  const div = document.createElement("div");
-  div.id = "typing";
-  div.className = "typing";
-  div.textContent = "Aurora está pensando...";
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
+function setThinking(value){
+  robot.classList.toggle("thinking", value);
+  $("robotStatus").textContent =
+    value ? "Aurora está pensando... 🧠" :
+    "Lista para conversar contigo 💙";
 }
 
-function removeTyping() {
-  document.getElementById("typing")?.remove();
+/* Gestión de Memoria */
+function loadMemoryUI(){
+  try{
+    const enabled = localStorage.getItem(memoryConsentKey) === "true";
+    const savedText = localStorage.getItem(memoryKey) || "";
+    $("memoryConsent").checked = enabled;
+    $("memoryInput").value = savedText;
+    $("memoryStateBadge").textContent = enabled
+      ? (savedText ? "Memoria activa y guardada" : "Memoria activa (vacía)")
+      : "Memoria local desactivada";
+  }catch{}
 }
 
-async function sendMessage() {
-  const text = promptInput.value.trim();
-
-  if (!text && !selectedImage) return;
-  if (sendButton.disabled) return;
-
-  addMessage(text || "He enviado una imagen.", "user");
-
-  const userMessage = {
-    role: "user",
-    content: text
-  };
-
-  messages.push(userMessage);
-
-  promptInput.value = "";
-  sendButton.disabled = true;
-  addTyping();
-
-  const personality = document.getElementById("personality").value;
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        messages,
-        personality,
-        image: selectedImage
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "No se pudo obtener una respuesta.");
-    }
-
-    const answer = data.answer || "No recibí una respuesta válida.";
-    messages.push({
-      role: "assistant",
-      content: answer
-    });
-
-    lastAnswer = answer;
-    addMessage(answer, "bot");
-
-  } catch (error) {
-    addMessage(
-      "No pude conectar con mi sistema de inteligencia artificial. Comprueba que el servidor esté funcionando.\n\nDetalle: " + error.message,
-      "bot"
-    );
-  } finally {
-    selectedImage = null;
-    document.getElementById("image").value = "";
-    removeTyping();
-    sendButton.disabled = false;
-    promptInput.focus();
+function getMemory(){
+  if(!$("memoryConsent").checked) return "";
+  try{
+    return localStorage.getItem(memoryKey) || "";
+  }catch{
+    return "";
   }
 }
 
-promptInput.addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.shiftKey) {
+$("memoryConsent").addEventListener("change", () => {
+  try{
+    localStorage.setItem(memoryConsentKey, String($("memoryConsent").checked));
+    loadMemoryUI();
+    $("memoryFeedback").textContent = $("memoryConsent").checked
+      ? "Memoria activada. Escribe tus preferencias y presiona Guardar."
+      : "Memoria desactivada. Aurora no usará estos datos.";
+  }catch{}
+});
+
+$("saveMemoryBtn").addEventListener("click", () => {
+  const text = $("memoryInput").value.trim().slice(0, 500);
+  try{
+    $("memoryConsent").checked = true;
+    localStorage.setItem(memoryConsentKey, "true");
+    localStorage.setItem(memoryKey, text);
+    loadMemoryUI();
+    $("memoryFeedback").textContent = "✓ Preferencias guardadas correctamente.";
+  }catch{
+    $("memoryFeedback").textContent = "No se pudo guardar en este navegador.";
+  }
+});
+
+$("deleteMemoryBtn").addEventListener("click", () => {
+  try{
+    localStorage.removeItem(memoryKey);
+    localStorage.setItem(memoryConsentKey, "false");
+    $("memoryInput").value = "";
+    $("memoryConsent").checked = false;
+    loadMemoryUI();
+    $("memoryFeedback").textContent = "Memoria borrada por completo.";
+  }catch{}
+});
+
+/* Bienestar: Respiración y Estado de ánimo */
+$("startBreathBtn").addEventListener("click", () => {
+  clearInterval(breathTimer);
+  const circle = $("breathCircle");
+  const steps = [
+    { label: "Inhala...", expand: true },
+    { label: "Mantén...", expand: true },
+    { label: "Exhala...", expand: false }
+  ];
+  let i = 0;
+  const runStep = () => {
+    const step = steps[i % steps.length];
+    circle.textContent = step.label;
+    circle.classList.toggle("expand", step.expand);
+    i++;
+  };
+  runStep();
+  breathTimer = setInterval(runStep, 4000);
+});
+
+$("stopBreathBtn").addEventListener("click", () => {
+  clearInterval(breathTimer);
+  const circle = $("breathCircle");
+  circle.textContent = "Listo";
+  circle.classList.remove("expand");
+});
+
+document.querySelectorAll(".mood-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    switchView("chatView");
+    input.value = btn.dataset.mood;
+    sendMessage();
+  });
+});
+
+/* Ajustes */
+try{
+  const savedPers = localStorage.getItem(personalityKey);
+  if(savedPers) $("personality").value = savedPers;
+}catch{}
+
+$("personality").addEventListener("change", () => {
+  try{
+    localStorage.setItem(personalityKey, $("personality").value);
+  }catch{}
+});
+
+$("voiceRate").addEventListener("input", () => {
+  $("rateLabel").textContent = Number($("voiceRate").value).toFixed(1) + "x";
+});
+
+$("recheckBtn").addEventListener("click", checkConnection);
+
+/* Envío de mensajes */
+async function sendMessage(){
+  if(busy) return;
+
+  const text = input.value.trim();
+  if(!text && !selectedImage) return;
+
+  if(text.length > 4000){
+    alert("El mensaje es demasiado largo.");
+    return;
+  }
+
+  const image = selectedImage;
+  const displayText = text || "¿Qué puedes observar en esta imagen?";
+
+  addMessage(displayText, "user", image);
+
+  input.value = "";
+  selectedImage = null;
+  $("imageInput").value = "";
+  $("imagePreview").style.display = "none";
+
+  const currentMessage = {
+    role:"user",
+    content:text || "Analiza la imagen adjunta."
+  };
+
+  history.push(currentMessage);
+  if(history.length > 12){
+    history = history.slice(-12);
+  }
+
+  busy = true;
+  $("sendBtn").disabled = true;
+  setThinking(true);
+  setConnectionStatus("● Consultando IA real...");
+
+  try{
+    const response = await fetch(`${API_BASE_URL}/api/chat`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        messages:history,
+        personality:$("personality").value,
+        memory:getMemory(),
+        image:image
+      })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if(!response.ok){
+      throw new Error(data.error || ("Error HTTP " + response.status));
+    }
+
+    if(typeof data.reply !== "string" || !data.reply.trim()){
+      throw new Error("Respuesta vacía o inválida del servidor.");
+    }
+
+    lastReply = data.reply;
+    addMessage(lastReply,"aura");
+
+    history.push({
+      role:"assistant",
+      content:lastReply
+    });
+
+    if(history.length > 12){
+      history = history.slice(-12);
+    }
+
+    setConnectionStatus("● IA real conectada");
+
+  }catch(error){
+    addMessage(
+      "No pude obtener respuesta del servidor (" + error.message + "). Verifica que tu servidor esté encendido y tenga GEMINI_API_KEY configurada.",
+      "aura"
+    );
+    setConnectionStatus("● Error de conexión", true);
+  }finally{
+    busy = false;
+    $("sendBtn").disabled = false;
+    setThinking(false);
+  }
+}
+
+$("sendBtn").addEventListener("click",sendMessage);
+
+input.addEventListener("keydown",event=>{
+  if(event.key === "Enter" && !event.shiftKey){
     event.preventDefault();
     sendMessage();
   }
 });
 
-function clearChat() {
-  messages = [];
-  lastAnswer = "";
-  chat.innerHTML = `
-    <div class="message bot">
-      <span class="sender">AURORA</span>
-      Nueva conversación iniciada. ¿Qué idea exploraremos hoy? ✨
-    </div>
-  `;
-}
+$("newBtn").onclick = ()=>{
+  switchView("chatView");
+  history = [];
+  chat.innerHTML = "";
+  lastReply = "";
+  addMessage("¡Nueva conversación! ¿Qué exploraremos hoy? 💙","aura");
+};
 
-function readLastAnswer() {
-  if (!lastAnswer) return;
+$("clearBtn").onclick = ()=>{
+  history = [];
+  chat.innerHTML = "";
+  lastReply = "";
+  addMessage("Conversación limpia. Aquí estoy. 💙","aura");
+};
 
-  if (!("speechSynthesis" in window)) {
-    alert("Tu navegador no admite lectura de voz.");
+$("imageBtn").onclick = ()=>$("imageInput").click();
+
+$("imageInput").addEventListener("change",event=>{
+  const file = event.target.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/") || file.size > 4*1024*1024){
+    alert("Selecciona una imagen válida de hasta 4 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = ()=>{
+    selectedImage = reader.result;
+    $("imagePreview").src = selectedImage;
+    $("imagePreview").style.display = "block";
+  };
+
+  reader.readAsDataURL(file);
+});
+
+$("readBtn").onclick = ()=>{
+  if(!lastReply) return;
+
+  if(!("speechSynthesis" in window)){
     return;
   }
 
   speechSynthesis.cancel();
 
-  const speech = new SpeechSynthesisUtterance(lastAnswer);
-  speech.lang = "es-MX";
-  speech.rate = 1;
-  speech.pitch = 1.1;
+  const utterance = new SpeechSynthesisUtterance(lastReply);
+  utterance.lang = "es-MX";
+  utterance.rate = Number($("voiceRate").value) || 1;
+  utterance.onstart = ()=>robot.classList.add("speaking");
+  utterance.onend = ()=>robot.classList.remove("speaking");
 
-  speechSynthesis.speak(speech);
-}
+  speechSynthesis.speak(utterance);
+};
 
-function toggleVoice() {
+$("voiceBtn").onclick = ()=>{
   const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-  if (!SpeechRecognition) {
-    alert("Tu navegador no admite dictado por voz.");
+  if(!SpeechRecognition){
+    $("robotStatus").textContent = "Tu navegador no soporta micrófono.";
     return;
   }
 
@@ -651,64 +1080,43 @@ function toggleVoice() {
   recognition.lang = "es-MX";
   recognition.interimResults = false;
 
-  recognition.onresult = event => {
-    promptInput.value +=
-      (promptInput.value ? " " : "") +
-      event.results[0][0].transcript;
+  recognition.onstart = ()=>{
+    $("robotStatus").textContent = "Te estoy escuchando... 🎙";
   };
 
-  recognition.onerror = () => {
-    alert("No se pudo reconocer tu voz.");
+  recognition.onresult = event=>{
+    input.value = event.results[0][0].transcript;
+    sendMessage();
+  };
+
+  recognition.onerror = ()=>{
+    $("robotStatus").textContent = "No pude escuchar. Inténtalo otra vez.";
+  };
+
+  recognition.onend = ()=>{
+    setThinking(false);
   };
 
   recognition.start();
-}
+};
 
-document.getElementById("image").addEventListener("change", event => {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const allowed = ["image/png", "image/jpeg", "image/webp"];
-
-  if (!allowed.includes(file.type)) {
-    alert("Selecciona una imagen PNG, JPG o WEBP.");
-    event.target.value = "";
-    return;
-  }
-
-  if (file.size > 4 * 1024 * 1024) {
-    alert("La imagen debe pesar menos de 4 MB.");
-    event.target.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    selectedImage = reader.result;
-    addMessage("Imagen seleccionada: " + file.name, "user");
-  };
-
-  reader.readAsDataURL(file);
-});
-
-async function checkServer() {
-  try {
-    const response = await fetch("/api/health");
-    if (!response.ok) throw new Error();
-
-    statusText.textContent = "Sistema conectado";
-    statusText.style.color = "#72f5c4";
-  } catch {
-    statusText.textContent = "Servidor desconectado";
-    statusText.style.color = "#ff9b9b";
+async function checkConnection(){
+  setConnectionStatus("● Verificando servidor...");
+  try{
+    const response = await fetch(`${API_BASE_URL}/api/health`);
+    const data = await response.json();
+    if(!response.ok || !data.configured){
+      setConnectionStatus("● Servidor sin API Key", true);
+      return;
+    }
+    setConnectionStatus("● IA real disponible");
+  }catch{
+    setConnectionStatus("● Servidor no disponible", true);
   }
 }
 
-checkServer();
+loadMemoryUI();
+checkConnection();
 </script>
-
-</body>
-</html>
 </body>
 </html>
